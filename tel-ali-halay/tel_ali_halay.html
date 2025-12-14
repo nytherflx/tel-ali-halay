@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <title>Tel Ali Halay</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background: radial-gradient(circle at top, #ffcc70, #ff6f61, #6a0572);
+      font-family: Arial, sans-serif;
+      color: white;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    h1 { margin: 10px; }
+
+    .controls {
+      margin: 15px 0;
+      display: flex;
+      gap: 15px;
+    }
+
+    button {
+      padding: 12px 26px;
+      border: none;
+      border-radius: 14px;
+      font-size: 16px;
+      cursor: pointer;
+      background: #00ffd5;
+      color: #000;
+      font-weight: bold;
+      box-shadow: 0 8px 25px rgba(0,0,0,0.35);
+    }
+
+    .stage {
+      display: flex;
+      gap: 6px;
+      margin-top: 20px;
+    }
+
+    .telali {
+      width: 70px;
+      height: 150px;
+      position: relative;
+      transform-origin: bottom center;
+    }
+
+    .head {
+      width: 28px;
+      height: 28px;
+      border: 3px solid white;
+      border-radius: 50%;
+      margin: 0 auto;
+    }
+
+    .body {
+      width: 4px;
+      height: 45px;
+      background: white;
+      margin: 0 auto;
+    }
+
+    .arm {
+      position: absolute;
+      top: 45px;
+      width: 28px;
+      height: 3px;
+      background: white;
+      transform-origin: left center;
+    }
+
+    .arm.left { left: 8px; }
+    .arm.right { right: 8px; transform-origin: right center; }
+
+    .legs {
+      position: relative;
+      width: 40px;
+      margin: 0 auto;
+      height: 40px;
+    }
+
+    .leg {
+      position: absolute;
+      bottom: 0;
+      width: 4px;
+      height: 38px;
+      background: white;
+      transform-origin: top center;
+    }
+
+    .leg.left { left: 8px; }
+    .leg.right { right: 8px; }
+
+    /* GERÇEK HALAY */
+    .dance {
+      animation: bodyBounce 0.5s infinite ease-in-out;
+    }
+
+    .dance .arm.left { animation: armLeft 0.4s infinite alternate; }
+    .dance .arm.right { animation: armRight 0.4s infinite alternate; }
+    .dance .leg.left { animation: legLeft 0.35s infinite alternate; }
+    .dance .leg.right { animation: legRight 0.35s infinite alternate; }
+
+    @keyframes bodyBounce {
+      0% { transform: translateY(0); }
+      100% { transform: translateY(-12px); }
+    }
+
+    @keyframes armLeft {
+      0% { transform: rotate(-20deg); }
+      100% { transform: rotate(20deg); }
+    }
+
+    @keyframes armRight {
+      0% { transform: rotate(20deg); }
+      100% { transform: rotate(-20deg); }
+    }
+
+    @keyframes legLeft {
+      0% { transform: rotate(10deg); }
+      100% { transform: rotate(-25deg); }
+    }
+
+    @keyframes legRight {
+      0% { transform: rotate(-10deg); }
+      100% { transform: rotate(25deg); }
+    }
+  </style>
+</head>
+<body>
+
+  <h1>🔥 TEL ALİ DELİLO HALAY 🔥</h1>
+
+  <div class="controls">
+    <button onclick="basla()">Halay Çek</button>
+    <button onclick="durdur()">Durdur</button>
+  </div>
+
+  <div class="stage" id="stage"></div>
+
+  <!-- DELİLO MÜZİK -->
+  <audio id="music" loop>
+    <source src="delilo.mp3" type="audio/mpeg">
+  </audio>
+
+  <script>
+    const stage = document.getElementById('stage');
+    const music = document.getElementById('music');
+    let aliler = [];
+
+    function telAliOlustur() {
+      const ali = document.createElement('div');
+      ali.className = 'telali';
+      ali.innerHTML = `
+        <div class="head"></div>
+        <div class="arm left"></div>
+        <div class="arm right"></div>
+        <div class="body"></div>
+        <div class="legs">
+          <div class="leg left"></div>
+          <div class="leg right"></div>
+        </div>
+      `;
+      stage.appendChild(ali);
+      aliler.push(ali);
+    }
+
+    function basla() {
+      if (aliler.length === 0) {
+        for (let i = 0; i < 10; i++) telAliOlustur();
+      }
+      aliler.forEach(a => a.classList.add('dance'));
+      music.currentTime = 0;
+      music.play();
+    }
+
+    function durdur() {
+      aliler.forEach(a => a.classList.remove('dance'));
+      music.pause();
+    }
+  </script>
+
+</body>
+</html>
